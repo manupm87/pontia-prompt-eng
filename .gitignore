@@ -1,0 +1,23 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secretos / entorno
+.env
+
+# Salidas generadas por el notebook
+resultados_pipeline.csv
+resultados_pipeline.xlsx
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

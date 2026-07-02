@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# Ejercicio 2 - Pipeline de 2 LLMs en local (HuggingFace + LangChain)
+# ---------------------------------------------------------------------------
+# Instalación:  pip install -r requirements.txt
+#
+# OJO con torch: instala el build de CUDA adecuado a tu GPU. PyPI sirve por
+# defecto un wheel que puede NO coincidir con tu CUDA y romper la GPU.
+# Para una RTX 50xx (Blackwell) hace falta CUDA 12.8+:
+#     pip install torch --index-url https://download.pytorch.org/whl/cu130
+# Por eso torch va comentado abajo: instálalo aparte si no lo tienes.
+# ---------------------------------------------------------------------------
+
+# Núcleo de datos
+pandas>=2.0
+
+# Modelos locales (HuggingFace)
+# torch>=2.6                      # <-- instalar aparte con el index-url de tu CUDA
+transformers>=5.12.1              # necesario para Qwen3.5 (clase Qwen3_5ForCausalLM)
+accelerate>=1.0
+
+# Orquestación + salidas estructuradas (Route A: in-process, sin servidor)
+langchain>=1.3
+langchain-huggingface>=1.2
+pydantic>=2
+
+# Métricas de evaluación (accuracy / classification_report / matriz de confusión)
+scikit-learn>=1.4
+
+# (Opcional) cargar el token de HuggingFace desde un .env
+python-dotenv>=1.0
+
+# (Opcional) kernels rápidos para la atención lineal (DeltaNet) de Qwen3.5.
+# Si no están instalados, transformers usa un fallback más lento y con más memoria.
+# causal-conv1d
+# flash-linear-attention
